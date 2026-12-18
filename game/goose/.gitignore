@@ -1,0 +1,5 @@
+cube_bench.exe
+*.obj
+*.pdb
+*.ilk
+src/

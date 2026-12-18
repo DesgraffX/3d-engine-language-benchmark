@@ -1,0 +1,3 @@
+c_sources = ["peak.c"];
+c_libs_windows = ["psapi"];
+c_flags_msvc = ["/O2"];

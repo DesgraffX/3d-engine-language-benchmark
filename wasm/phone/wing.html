@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cube bench WASM</title>
+  <style>
+    html, body { margin: 0; background: #0c0e12; color: #d7dde2; font: 15px/1.4 Segoe UI, sans-serif; }
+    canvas { display: block; width: 100%; height: auto; background: #000; }
+    #bar { padding: 8px 12px; }
+    button { font: inherit; padding: 8px 12px; }
+    #log { white-space: pre-wrap; padding: 8px 12px; }
+  </style>
+</head>
+<body>
+  <div id="bar"><a href="index.html">Back</a> <button id="copy" type="button">Copy log</button></div>
+  <canvas id="canvas" width="1280" height="720"></canvas>
+  <pre id="log"></pre>
+  <script>
+    var q = new URLSearchParams(location.search);
+    var lang = q.get("lang") || "cpp";
+    var args = [];
+    if (q.get("grid")) args.push(q.get("grid"));
+    if (q.get("sec")) args.push(q.get("sec"));
+    document.title = "3D bench " + lang + " wasm";
+    var logEl = document.getElementById("log");
+    var text = "";
+    function ship(line) {
+      text += line + "\n";
+      logEl.textContent = text;
+    }
+    ship(navigator.userAgent);
+    ship("screen " + screen.width + "x" + screen.height + " dpr " + (window.devicePixelRatio || 1));
+    ship("cores " + (navigator.hardwareConcurrency || "unknown"));
+    var probe = document.createElement("canvas").getContext("webgl2");
+    if (!probe) {
+      ship("WebGL2 missing");
+    } else {
+      var ext = probe.getExtension("WEBGL_debug_renderer_info");
+      ship("webgl renderer " + (ext ? probe.getParameter(ext.UNMASKED_RENDERER_WEBGL) : probe.getParameter(probe.RENDERER)));
+    }
+    document.getElementById("copy").onclick = function () {
+      navigator.clipboard.writeText(text).catch(function () {});
+    };
+    var Module = {
+      canvas: document.getElementById("canvas"),
+      arguments: args,
+      print: ship,
+      printErr: ship,
+      onExit: function (code) { ship("EXIT " + code); }
+    };
+    var s = document.createElement("script");
+    s.src = "wing-" + lang + ".js";
+    document.body.appendChild(s);
+  </script>
+</body>
+</html>

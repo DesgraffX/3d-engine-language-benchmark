@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Cube bench WASM</title>
+  <style>
+    html, body { margin: 0; background: #0c0e12; color: #d7dde2; font: 14px/1.4 Segoe UI, sans-serif; }
+    canvas { display: block; }
+    #log { white-space: pre-wrap; padding: 8px 12px; max-width: 1100px; }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" width="1280" height="720"></canvas>
+  <pre id="log"></pre>
+  <script>
+    var q = new URLSearchParams(location.search);
+    var lang = q.get("lang") || "cpp";
+    var args = [];
+    if (q.get("grid")) args.push(q.get("grid"));
+    if (q.get("sec")) args.push(q.get("sec"));
+    document.title = "3D bench " + lang + " wasm";
+    var logEl = document.getElementById("log");
+    function ship(text) {
+      logEl.textContent += text + "\n";
+      try {
+        var xhr = new XMLHttpRequest();
+        xhr.open("POST", "/log", false);
+        xhr.setRequestHeader("Content-Type", "text/plain;charset=utf-8");
+        xhr.send(text);
+      } catch (e) {}
+    }
+    var Module = {
+      canvas: document.getElementById("canvas"),
+      arguments: args,
+      print: ship,
+      printErr: ship,
+      onExit: function (code) { ship("EXIT " + code); }
+    };
+    var s = document.createElement("script");
+    s.src = lang + ".js";
+    document.body.appendChild(s);
+  </script>
+</body>
+</html>

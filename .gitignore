@@ -1,0 +1,11 @@
+build/
+target/
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.iobj
+*.ipdb
+*.exp
+*.lib
+game/goose/src/

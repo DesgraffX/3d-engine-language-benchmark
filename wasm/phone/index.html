@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cube bench on this phone</title>
+  <style>
+    body { margin: 0; background: #0c0e12; color: #d7dde2; font: 16px/1.45 Segoe UI, sans-serif; }
+    main { padding: 16px; max-width: 40rem; }
+    a { display: block; margin: 8px 0; padding: 14px 16px; background: #1b3a4b; color: #fff; text-decoration: none; border-radius: 8px; }
+    h1 { font-size: 1.25rem; }
+    pre { white-space: pre-wrap; background: #161b22; padding: 12px; border-radius: 8px; }
+    p.note { color: #9aabba; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Spinning-cube bench</h1>
+    <p>Open this page in Chrome. Leave the screen on. Each run prints a BENCH line when it finishes. Copy that line.</p>
+    <p class="note">A short run checks that the phone can draw. The study run is 64 cubes on a side, for 10 seconds. Run each study button three times and keep every BENCH line. gpu_ms is the GPU timer when the browser returns one. gpu_ms 0 with gl_error 0 means the browser did not return a GPU time.</p>
+    <h2>Short check</h2>
+    <a href="wing.html?lang=cpp&amp;grid=16&amp;sec=4">C++, grid 16, 4 seconds</a>
+    <a href="wing.html?lang=rust&amp;grid=16&amp;sec=4">Rust, grid 16, 4 seconds</a>
+    <a href="wing.html?lang=goose&amp;grid=16&amp;sec=4">Goose, grid 16, 4 seconds</a>
+    <h2>Same settings as the study</h2>
+    <a href="wing.html?lang=cpp&amp;grid=64&amp;sec=10">C++, grid 64, 10 seconds</a>
+    <a href="wing.html?lang=rust&amp;grid=64&amp;sec=10">Rust, grid 64, 10 seconds</a>
+    <a href="wing.html?lang=goose&amp;grid=64&amp;sec=10">Goose, grid 64, 10 seconds</a>
+    <h2>This phone</h2>
+    <pre id="specs">Reading this phone…</pre>
+  </main>
+  <script>
+    var lines = [];
+    lines.push(navigator.userAgent);
+    lines.push("screen " + screen.width + "x" + screen.height + " dpr " + (window.devicePixelRatio || 1));
+    lines.push("cores " + (navigator.hardwareConcurrency || "unknown"));
+    lines.push("deviceMemory " + (navigator.deviceMemory || "unknown"));
+    var canvas = document.createElement("canvas");
+    var gl = canvas.getContext("webgl2");
+    if (!gl) {
+      lines.push("WebGL2 missing");
+    } else {
+      var ext = gl.getExtension("WEBGL_debug_renderer_info");
+      lines.push("webgl vendor " + (ext ? gl.getParameter(ext.UNMASKED_VENDOR_WEBGL) : gl.getParameter(gl.VENDOR)));
+      lines.push("webgl renderer " + (ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)));
+    }
+    document.getElementById("specs").textContent = lines.join("\n");
+  </script>
+</body>
+</html>
