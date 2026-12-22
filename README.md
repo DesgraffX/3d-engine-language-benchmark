@@ -2,7 +2,7 @@
 
 ![Rust, C++, and Goose](docs/figures/intro.jpg)
 
-Four kinds of product: a database application, a native OpenGL game, that game as WebAssembly on one Windows PC, and the same WebAssembly game on a phone.
+This benchmark compares C++, Rust, and Goose on four products: a database application, a native OpenGL game on Windows, that same game running as WebAssembly on this PC, and that same game running as WebAssembly on a phone.
 
 The study is [docs/cpp-rust-and-goose.md](docs/cpp-rust-and-goose.md), which GitHub shows as a page, and [docs/cpp-rust-and-goose.pdf](docs/cpp-rust-and-goose.pdf). It was measured on 18 December 2026. Section 8 is the protocol. The paths in that section are the directories in this repository. See: winner by products in section 7 !
 
@@ -90,7 +90,7 @@ Build directories, `target`, executables, and the generated Goose C under `game/
 
 ## Français
 
-Quatre sortes de produit : une application de base de données, un jeu OpenGL natif, ce jeu en WebAssembly sur un PC Windows, et le même jeu WebAssembly sur un téléphone.
+Ce comparatif mesure C++, Rust et Goose sur quatre produits : une application de base de données, un jeu OpenGL natif sous Windows, ce même jeu exécuté en WebAssembly sur ce PC, et ce même jeu exécuté en WebAssembly sur un téléphone.
 
 L'étude est [docs/cpp-rust-and-goose-fr.md](docs/cpp-rust-and-goose-fr.md), que GitHub affiche comme une page, et [docs/cpp-rust-and-goose-fr.pdf](docs/cpp-rust-and-goose-fr.pdf). Elle a été mesurée le 18 décembre 2026. La section 8 est le protocole. Les chemins de cette section sont les répertoires de ce dépôt. Voir : le gagnant par produit, section 7.
 
@@ -171,7 +171,7 @@ Les répertoires de construction, `target`, les exécutables, et le C Goose gén
 
 ## Español
 
-Cuatro clases de producto: una aplicación de base de datos, un juego nativo de OpenGL, ese juego como WebAssembly en un PC con Windows, y el mismo juego WebAssembly en un teléfono.
+Esta comparación mide C++, Rust y Goose en cuatro productos: una aplicación de base de datos, un juego nativo de OpenGL en Windows, ese mismo juego ejecutado como WebAssembly en este PC, y ese mismo juego ejecutado como WebAssembly en un teléfono.
 
 El estudio es [docs/cpp-rust-and-goose-es.md](docs/cpp-rust-and-goose-es.md), que GitHub muestra como una página, y [docs/cpp-rust-and-goose-es.pdf](docs/cpp-rust-and-goose-es.pdf). Se midió el 18 de diciembre de 2026. La sección 8 es el protocolo. Las rutas de esa sección son los directorios de este repositorio. Ver: el ganador por producto, sección 7.
 
