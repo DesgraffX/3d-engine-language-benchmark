@@ -16,10 +16,10 @@ Cette étude démontre quel langage convient à quatre produits que le marché l
 
 Scores sur ce PC.
 
-| | Processeur | Graphiques | Mémoire | Système |
-|---|---|---|---|---|
-| | Intel Core i9-14900KF | NVIDIA GeForce RTX 5080 | 192 GB DDR5-5333 | Windows 11 Pro |
-| | 24 cœurs, 32 threads | 16 GB, pilote 617.42 | 4 x 48 GB Kingston | 64 bits |
+| Processeur | Graphiques | Mémoire | Système |
+|---|---|---|---|
+| Intel Core i9-14900KF | NVIDIA GeForce RTX 5080 | 192 GB DDR5-5333 | Windows 11 Pro |
+| 24 cœurs, 32 threads | 16 GB, pilote 617.42 | 4 x 48 GB Kingston | 64 bits |
 
 L'application de comptabilité ne dessine pas en 3D. Le jeu sur PC et le jeu navigateur utilisent le GPU. Les tests de l'application ont tourné le 18 décembre 2026, l'un après l'autre. Les Figures 1, 2 et 3 sont des captures des tests sur ce PC pendant qu'ils tournaient sur ce PC. La Figure 4 est la page téléphone.
 
@@ -34,7 +34,7 @@ L'application est une seule base de données, écrite une fois dans chaque langa
 | Charge de travail | Deux millions d'ordres. Noms et listes d'articles à taille variable, puis un dictionnaire par client et par sku. | 262,144 cubes en rotation, 3,145,728 triangles. OpenGL 4.5, 1280 x 720, vsync désactivé. Une écriture des matrices 4x4 par frame, puis un envoi de 16 MB. | Les mêmes cubes, les mêmes 3,145,728 triangles, et la même écriture des matrices, dessinés avec WebGL2 dans Chrome. Vsync désactivé. Le navigateur télécharge le module avant l'exécution. |
 | Machine | Ce PC. Le GPU est inactif. L'horloge est à l'intérieur du processus et couvre la construction, l'agrégation, la somme de contrôle et la libération. | Ce PC et ce GPU. Une exécution de chaque programme, dans l'ordre C++, Rust, Goose, avec une pause entre eux. Les trois chargent VCRUNTIME140.dll. | Ce PC, à travers Chrome et ANGLE sur Direct3D 11. Rendu matériel, confirmé dans chaque journal. |
 | Compilateur | MSVC 19.42.34436, /O2, AVX2, génération de code à l'édition de liens. rustc 1.100.0, fat LTO, CPU natif. Goose v2026.6 à -O2. Le C généré de Goose est /O2 sans AVX2 et sans génération de code à l'édition de liens. | MSVC 19.42, /O2, AVX2, génération de code à l'édition de liens pour C++. rustc 1.100.0, fat LTO, CPU natif, panic abort. Goose v2026.6 à -O2, puis les mêmes trois fichiers encore avec /MD pour que le runtime C corresponde à C++ et à Rust. | Emscripten 7.0.5. Les trois à -O3 -msimd128. C++ et Goose aussi -flto. Rust n'a pas d'optimisation à l'édition de liens à travers la frontière Rust/C. Le commutateur fast-math a été laissé désactivé pour que les matrices restent comparables. |
-| Score | Deux passes. Chaque passe écarte deux échauffements et garde la meilleure des trois suivantes. Le score dans le tableau d'attribution est la passe observée dans une fenêtre de console à 11:40. La passe de 11:36 est rapportée à côté. | Échauffement 2 secondes, mesure 10 secondes. CPU pendant l'écriture des matrices, frame entière, compteur GPU (timer), FPS, CPU du processus, utilisation GPU, puissance GPU, taille de l'exécutable. Le Tableau 5 est la passe où les trois partagent le runtime Visual C dynamique. Le Tableau 6 est une deuxième passe de 10 secondes : le sinus est écrit dans chaque langage, et ces fichiers n'importent pas VCRUNTIME140.dll. L'attribution du produit utilise le Tableau 5. | Deux passes séparées de la même mesure de 10 secondes, encore C++ puis Rust puis Goose. La deuxième passe est celle observée à l'écran. Le temps jusqu'à la première frame est mesuré sur les mêmes modules, dans le Tableau 10. Le téléchargement téléphone y est un calcul 4G, parce que le transfert localhost a été retiré. |
+| Score | Deux passes. Chaque passe écarte deux échauffements et garde la meilleure des trois suivantes. Le score dans le tableau d'attribution est la passe observée dans une fenêtre de console à 11:40. La passe de 11:36 est rapportée à côté. | Démarrage de 2 secondes, puis mesure pendant 10 secondes. CPU pendant l'écriture des matrices, frame entière, compteur GPU (timer), FPS, CPU du processus, utilisation GPU, puissance GPU, taille de l'exécutable. Le Tableau 5 est la passe où les trois partagent le runtime Visual C dynamique. Le Tableau 6 est une deuxième passe de 10 secondes : le sinus est écrit dans chaque langage, et ces fichiers n'importent pas VCRUNTIME140.dll. L'attribution du produit utilise le Tableau 5. | Deux passes séparées de la même mesure de 10 secondes, encore C++ puis Rust puis Goose. La deuxième passe est celle observée à l'écran. Le temps jusqu'à la première frame est mesuré sur les mêmes modules, dans le Tableau 10. Le téléchargement téléphone y est un calcul 4G, parce que le transfert localhost a été retiré. |
 
 ## 2. Mode application
 

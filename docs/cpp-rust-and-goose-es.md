@@ -16,10 +16,10 @@ Este estudio demuestra qué lenguaje encaja con cuatro productos que el mercado 
 
 Puntuaciones en esta PC.
 
-| | Procesador | Gráficos | Memoria | Sistema |
-|---|---|---|---|---|
-| | Intel Core i9-14900KF | NVIDIA GeForce RTX 5080 | 192 GB DDR5-5333 | Windows 11 Pro |
-| | 24 núcleos, 32 hilos | 16 GB, controlador 617.42 | 4 x 48 GB Kingston | 64 bits |
+| Procesador | Gráficos | Memoria | Sistema |
+|---|---|---|---|
+| Intel Core i9-14900KF | NVIDIA GeForce RTX 5080 | 192 GB DDR5-5333 | Windows 11 Pro |
+| 24 núcleos, 32 hilos | 16 GB, controlador 617.42 | 4 x 48 GB Kingston | 64 bits |
 
 La aplicación de contabilidad no dibuja en 3D. El juego para PC y el juego de navegador usan la GPU. Las pruebas de la aplicación se ejecutaron el 18 de diciembre de 2026, una tras otra. Las Figuras 1, 2 y 3 son capturas de las pruebas en esta PC mientras se ejecutaban en este PC. La Figura 4 es la página del teléfono.
 

@@ -16,10 +16,10 @@ This study demonstrates which language fits four products that the market actual
 
 Desktop scores on this machine.
 
-| | Processor | Graphics | Memory | System |
-|---|---|---|---|---|
-| | Intel Core i9-14900KF | NVIDIA GeForce RTX 5080 | 192 GB DDR5-5333 | Windows 11 Pro |
-| | 24 cores, 32 threads | 16 GB, driver 617.42 | 4 x 48 GB Kingston | 64-bit |
+| Processor | Graphics | Memory | System |
+|---|---|---|---|
+| Intel Core i9-14900KF | NVIDIA GeForce RTX 5080 | 192 GB DDR5-5333 | Windows 11 Pro |
+| 24 cores, 32 threads | 16 GB, driver 617.42 | 4 x 48 GB Kingston | 64-bit |
 
 The bookkeeping application does not draw in 3D. The desktop game and the browser game use the GPU. The application tests ran on December 18, 2026, one after the other. Figures 1, 2, and 3 are captures of the desktop tests while they were running on this PC. Figure 4 is the phone page.
 
